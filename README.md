@@ -1,23 +1,30 @@
-<!DOCTYPE html>
+
+ <!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Autorizando Sincronizador...</title>
-    <script>
-        // 1. Atrapa el código que envía Mercado Libre en la URL
-        const params = new URLSearchParams(window.location.search);
-        const code = params.get('code');
-        
-        if (code) {
-            // 2. Redirige automáticamente al script local de Python de tu cliente
-            window.location.href = "http://localhost:8000/?code=" + code;
-        } else {
-            document.write("<h3 style='color:red;'>Error: Mercado Libre no envió el código.</h3>");
-        }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autorizando Sincronizador...</title>
 </head>
-<body style="font-family: Arial; text-align: center; margin-top: 50px;">
-    <h2>🔄 Conectando con tu aplicación...</h2>
-    <p>Por favor esperá un segundo, serás redirigido automáticamente.</p>
+<body style="font-family: Arial, sans-serif; text-align: center; margin-top: 48px;">
+  <h3>Conectando con tu aplicacion...</h3>
+  <p>Por favor espera un segundo, seras redirigido automaticamente.</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const state = params.get("state") || "";
+
+    if (code) {
+      const localUrl = new URL("http://localhost:8000/");
+      localUrl.searchParams.set("code", code);
+      if (state) {
+        localUrl.searchParams.set("state", state);
+      }
+      window.location.href = localUrl.toString();
+    } else {
+      document.body.innerHTML = "<h3 style='color:red;'>Error: Mercado Libre no envio el codigo.</h3>";
+    }
+  </script>
 </body>
 </html>
